@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RR-Workshop — Pieteikumu pārvaldība</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav"><a href="sakums.html" class="logo">RR<span>-</span>WORKSHOP</a><nav><a href="sakums.html">← Uz mājaslapu</a></nav></header>
+<main class="wrap admin">
+  <h2>Pieteikumu pārvaldība</h2>
+  <div id="auth">
+    <p class="muted">Tikai meistaram. Pirmajā reizē spied “Izveidot kontu” ar e-pastu Rihardsworkshop@gmail.com un apstiprini saiti savā e-pastā.</p>
+    <form id="login">
+      <label>E-pasts<input id="email" type="email" required></label>
+      <label>Parole<input id="pass" type="password" required minlength="6"></label>
+      <button class="btn" type="submit">Ienākt</button>
+      <button class="btn ghost" type="button" id="signup">Izveidot kontu</button>
+      <p id="amsg" class="msg"></p>
+    </form>
+  </div>
+  <div id="panel" hidden>
+    <p class="muted">Ienācis kā <b id="who"></b> · <a href="#" id="logout">Iziet</a></p>
+    <div class="tabs"><button data-f="pending" class="on">Gaida</button><button data-f="approved">Apstiprināti</button><button data-f="rejected">Noraidīti</button></div>
+    <div id="rows"></div>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

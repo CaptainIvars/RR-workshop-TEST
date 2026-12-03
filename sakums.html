@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RR-Workshop — Auto & Moto serviss Bauskas novadā</title>
+<meta name="description" content="RR-Workshop: tehniskie darbi, riepu montāža, auto diagnostika, krāsošana un virsbūves remonts. Sunteikas, Īslīces pag., Bauskas nov.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a href="#" class="logo">RR<span>-</span>WORKSHOP</a>
+  <nav><a href="#pakalpojumi">Pakalpojumi</a><a href="#galerija">Galerija</a><a href="#pieteikums">Pieteikties</a><a href="#kontakti">Kontakti</a></nav>
+</header>
+
+<section class="hero" style="background-image:linear-gradient(90deg,rgba(10,10,10,.92) 35%,rgba(10,10,10,.4)),url(images/foto1.jpg)">
+  <div class="hero-in">
+    <p class="tag">AUTO &amp; MOTO serviss</p>
+    <h1>RR-Workshop</h1>
+    <p class="lead">Uzticams serviss tavam auto un motociklam Bauskas novadā.</p>
+    <div class="btns"><a href="#pieteikums" class="btn">Pieteikt vizīti</a><a href="tel:+37126604031" class="btn ghost">☎ 26604031</a></div>
+  </div>
+</section>
+
+<section id="pakalpojumi" class="wrap">
+  <h2>Pakalpojumi</h2>
+  <div class="cards">
+    <div class="card"><b>01</b><h3>Tehniskie darbi</h3><p>Apkope, eļļas maiņa, pretrūsas apstrāde, bremzes, ritošā daļa.</p></div>
+    <div class="card"><b>02</b><h3>Riepu montāža</h3><p>Riepu maiņa, montāža un balansēšana.</p></div>
+    <div class="card"><b>03</b><h3>Auto diagnostika</h3><p>Datordiagnostika un kļūdu nolasīšana.</p></div>
+    <div class="card"><b>04</b><h3>Krāsošanas darbi</h3><p>Detaļu un virsbūves krāsošana.</p></div>
+    <div class="card"><b>05</b><h3>Virsbūves remonts</h3><p>Bojājumu novēršana un atjaunošana.</p></div>
+  </div>
+  <img class="banner" src="images/baneris.jpg" alt="RR-Workshop autoserviss">
+</section>
+
+<section id="galerija" class="wrap">
+  <h2>Galerija</h2>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<section id="pieteikums" class="wrap">
+  <h2>Pieteikties apkopei</h2>
+  <p class="muted">Izvēlies brīvu datumu kalendārā. Sarkanie datumi ir aizņemti. Uzklikšķini vēlreiz, lai atceltu izvēli. Pēc pieteikuma meistars to apstiprinās.</p>
+  <div class="booking">
+    <div class="cal">
+      <div class="cal-head"><button id="prev" aria-label="Iepriekšējais mēnesis">‹</button><span id="month"></span><button id="next" aria-label="Nākamais mēnesis">›</button></div>
+      <div class="cal-grid" id="weekdays"></div>
+      <div class="cal-grid" id="days"></div>
+      <div class="legend"><span><i class="free"></i>Brīvs</span><span><i class="busy"></i>Aizņemts</span><span><i class="holiday"></i>Svētku diena</span><span><i class="sel"></i>Izvēlēts</span><span><i class="mine"></i>Gaida apstiprinājumu</span></div>
+    </div>
+    <form id="form">
+      <label>Izvēlētais datums<input id="date" readonly placeholder="Izvēlies kalendārā" required></label>
+      <label>Laiks<select id="time" required><option value="">— izvēlies —</option><option>09:00</option><option>10:00</option><option>11:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option></select></label>
+      <label>Vārds, uzvārds<input id="name" required placeholder="Jānis Bērziņš"></label>
+      <label>Tālrunis<input id="phone" type="tel" required placeholder="+371 ..."></label>
+      <label>Transportlīdzeklis<select id="vehicle"><option>Automašīna</option><option>Motocikls</option></select></label>
+      <label>Marka, modelis, izlaiduma gads<input id="model" placeholder="BMW X3 2010"></label>
+      <label>Pakalpojums<select id="service"><option>Tehniskie darbi</option><option>Riepu montāža</option><option>Auto diagnostika</option><option>Krāsošanas darbi</option><option>Virsbūves remonts</option><option>Pretrūsas apstrāde</option></select></label>
+      <label>Komentārs<textarea id="note" rows="3" placeholder="Apraksti problēmu..."></textarea></label>
+      <button class="btn" type="submit">Pieteikties</button>
+      <p id="msg" class="msg"></p>
+    </form>
+    <div class="list"><h3>Mani pieteikumi</h3><ul id="mylist"></ul></div>
+  </div>
+</section>
+
+<section id="kontakti" class="wrap">
+  <h2>Kontakti</h2>
+  <div class="contact">
+    <div>
+      <p><b>Tālrunis:</b> <a href="tel:+37126604031">26604031</a></p>
+      <p><b>Adrese:</b> Sunteikas, Īslīces pag., Bauskas nov., LV-3931</p>
+      <p><b>Facebook:</b> <a href="https://www.facebook.com/RRworkshopBauska" target="_blank" rel="noopener">RRworkshopBauska</a></p>
+    </div>
+    <div id="map"></div>
+  </div>
+</section>
+
+<footer>© <span id="y"></span> RR-Workshop · Auto &amp; Moto serviss</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="holidays.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
