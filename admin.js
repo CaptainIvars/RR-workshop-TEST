@@ -18,7 +18,7 @@ async function load(){
   const{data,error}=await sb.from('bookings').select('*').eq('status',filter).order('booking_date');
   const rows=$('rows');
   if(error){rows.innerHTML='<p class="muted">Neizdevās ielādēt.</p>';return}
-  if(!data.length){rows.innerHTML='<p class="muted">Šeit nav pieteikumu. (Ja tev jābūt pieejai, ienāc ar Rihardsworkshop@gmail.com.)</p>';return}
+  if(!data.length){rows.innerHTML='<p class="muted">Šeit nav pieteikumu.</p>';return}
   rows.innerHTML='';
   data.forEach(b=>{const el=document.createElement('div');el.className='bk '+b.status;
     el.innerHTML=`<div><b>${fmt(b.booking_date)} plkst. ${esc(b.booking_time)}</b> — ${esc(b.service)}<br>${esc(b.name)} · <a href="tel:${esc(b.phone)}">${esc(b.phone)}</a><br><span class="muted">${esc(b.vehicle)}${b.model?', '+esc(b.model):''}${b.note?' · '+esc(b.note):''}</span></div><div class="acts"></div>`;
